@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Grid with Carousel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .modal-backdrop.show {
+      backdrop-filter: blur(8px); /* background blur effect */
+      background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+    }
+    .carousel-item img {
+      height: 80vh;
+      object-fit: contain;
+      margin: auto;
+      border-radius: 20px;
+    }
+    .grid-img {
+      cursor: pointer;
+      transition: transform 0.3s;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+    .grid-img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<section>
+  <div class="container py-4">
+    <div class="row grid-container">
+      <div class="col-lg-6 col-md-6">
+        <img src="Rectangle 10403.png" alt="Room 1" class="grid-img img-fluid h-100" data-index="0">
+      </div>
+      <div class="col-lg-6 col-md-6 right">
+        <div class="row g-3 h-100">
+          <div class="col-6">
+            <img src="Rectangle 10404.png" alt="Room 2" class="grid-img img-fluid h-100" data-index="1">
+          </div>
+          <div class="col-6">
+            <img src="Rectangle 10405.png" alt="Room 3" class="grid-img img-fluid h-100" data-index="2">
+          </div>
+          <div class="col-12">
+            <img src="Rectangle 10406.png" alt="Room 4" class="grid-img img-fluid " data-index="3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap Modal with Carousel -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body d-flex justify-content-center align-items-center">
+        <div id="imageCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <!-- Images will be injected here by JS -->
+          </div>
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-light p-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Collect all images
+  const gridImages = document.querySelectorAll(".grid-img");
+  const carouselInner = document.querySelector(".carousel-inner");
+
+  // Store image sources
+  const imgSrcArray = Array.from(gridImages).map(img => img.src);
+
+  // Populate carousel dynamically
+  function loadCarouselImages() {
+    carouselInner.innerHTML = "";
+    imgSrcArray.forEach((src, index) => {
+      const div = document.createElement("div");
+      div.classList.add("carousel-item");
+      if (index === 0) div.classList.add("active");
+      div.innerHTML = `<img src="${src}" class="d-block w-100" alt="carousel image">`;
+      carouselInner.appendChild(div);
+    });
+  }
+
+  loadCarouselImages(); // initialize once
+
+  // Handle click on grid image
+  gridImages.forEach((img, index) => {
+    img.addEventListener("click", () => {
+      const modal = new bootstrap.Modal(document.getElementById("imageModal"));
+      modal.show();
+
+      // Jump to clicked image in carousel
+      const carousel = new bootstrap.Carousel(document.getElementById("imageCarousel"));
+      carousel.to(index);
+    });
+  });
+</script>
+
+</body>
+</html>
